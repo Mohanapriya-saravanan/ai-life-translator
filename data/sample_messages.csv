@@ -1,0 +1,11 @@
+message,label
+"Your bank account will be blocked. Click the link immediately",scam
+"Your electricity bill for March is ₹450",safe
+"Update your KYC within 24 hours to avoid suspension",risky
+"College exam timetable has been updated",safe
+"Congratulations! You have won a lottery. Claim now",scam
+"Your courier is delayed due to address issue",risky
+"Income tax filing deadline is extended",safe
+"Verify your OTP to continue service",risky
+"Free gift voucher waiting. Act fast!",scam
+"Meeting scheduled at 10 AM tomorrow",safe
