@@ -1,36 +1,30 @@
-import streamlit as st
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.naive_bayes import MultinomialNB
+from sklearn.linear_model import LogisticRegression
 
 # Load dataset
 data = pd.read_csv("data/sample_messages.csv")
 
-# Train model
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(data["message"])
+X = data["message"]
 y = data["label"]
 
-model = MultinomialNB()
-model.fit(X, y)
+# Vectorize text
+vectorizer = TfidfVectorizer()
+X_vectorized = vectorizer.fit_transform(X)
 
-# UI
-st.set_page_config(page_title="AI Life Translator", page_icon="🧠")
-st.title("🧠 AI Life Translator")
-st.write("Understand digital messages and detect scam or risky communication")
+# Train model
+model = LogisticRegression()
+model.fit(X_vectorized, y)
 
-user_input = st.text_area("Paste any message you received:")
+# Predict function
+def classify_message(msg):
+    msg_vec = vectorizer.transform([msg])
+    prediction = model.predict(msg_vec)[0]
+    return prediction
 
-if st.button("Analyze"):
-    if user_input.strip() == "":
-        st.warning("Please enter a message")
-    else:
-        vector = vectorizer.transform([user_input])
-        prediction = model.predict(vector)[0]
+# Test
+if __name__ == "__main__":
+    test_msg = "Your account will be suspended today"
+    print("Message:", test_msg)
+    print("Prediction:", classify_message(test_msg))
 
-        if prediction == "safe":
-            st.success("✅ This message looks SAFE")
-        elif prediction == "risky":
-            st.warning("⚠️ This message looks RISKY")
-        else:
-            st.error("🚨 This message looks like a SCAM")
